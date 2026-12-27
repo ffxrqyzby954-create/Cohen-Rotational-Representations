@@ -4,7 +4,7 @@
 
 [Paper](Rotation_Complexity.pdf) · [LaTeX source](Rotation_Complexity.tex) · [Finite checks](check_rotation.py)
 
-AI-assisted research preprint. It has not undergone independent peer review.
+This preprint has not undergone independent peer review.
 
 ## Cohen’s question and the arc bound
 
