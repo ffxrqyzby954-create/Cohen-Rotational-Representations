@@ -1,0 +1,357 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.08in,textheight=8.62in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,61,101}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cyc}{\mathcal C}
+\newcommand{\lcm}{\operatorname{lcm}}
+\hypersetup{pdftitle={The number of arcs in a rotational representation of a stochastic matrix},pdfauthor={Zhouding Liu}}
+\title[Rotational representations of stochastic matrices]{The number of arcs in a rotational representation of a stochastic matrix}
+\author{Zhouding Liu}
+\address{Independent researcher}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 60J10, 60J05. Secondary 37A05, 05C38, 15B51}
+\keywords{Stochastic matrix, rotational representation, Markov chain, stationary flow,
+Landau's function, cycle decomposition, reversibility}
+\begin{document}
+\begin{abstract}
+A rotation of the circle followed by observation of a finite
+partition can reproduce the stationary one-step law of any finite
+recurrent Markov chain. Let $b(n)$ be the least uniform bound
+on the number of arcs per state. We prove
+$g(n-1)\le b(n)\le g(n-1)+O(n^{15})$, where $g$ is the maximum
+order of a permutation. The largest minimum order of a rational
+rotation is exactly $g(n)$ for all sufficiently large $n$.
+Both lower bounds persist for strictly positive transition matrices.
+The proof groups cycles of a stationary flow and rounds their
+multiplicities so that the resulting closed walks agree except
+on a short final segment. We also answer Cohen's uniqueness
+question under his original bound of $n-1$ arcs per state.
+\end{abstract}
+\maketitle
+
+\section{One-step laws on a circle}
+
+Let $P$ be a stochastic matrix on $n$ states with strictly
+positive stationary probability vector $\pi$. A rotational
+representation consists of a rotation $x\mapsto x+t$ of
+$\T=\R/\Z$ and a partition into finite unions of half-open arcs
+$J_1,\ldots,J_n$ such that
+\begin{equation}\label{eq:flow}
+         \lambda(J_i\cap(J_j-t))=\pi_i P_{ij}=:F_{ij}
+                      \qquad (1\le i,j\le n).
+\end{equation}
+Here $\lambda$ is normalized length. This specifies the stationary
+distribution and one-step transitions of the observations. It
+does not require the observed process to be Markov. The matrix
+$F$ has nonnegative entries, total mass one and equal row and
+column sums at every state. We call such a matrix a flow.
+
+Cohen \cite[p.~901]{C} asked about existence and uniqueness
+with at most $n-1$ intervals for each state. Alpern \cite{A}
+proved existence with a finite bound and disproved the proposed
+bound for large $n$. Let $b(n)$ denote the smallest bound valid
+for all $P,\pi$ above. Alpern's estimates put $b(n)$ between
+$\exp(c\sqrt n)$ and $\exp(Cn)$ for positive constants, see
+also Kalpazidou \cite[pp.~703--704]{K}. Haigh \cite{H} proved
+$b(3)=2$ and monotonicity. Rodr\'iguez del T\'io and Valsero
+Blanco \cite{R} studied the reversible case.
+
+Write $q(n)$ for the smallest bound on the order of the rotation
+if we require a rational rotation and allow any finite number of
+arcs. The rotation may depend on the flow. Recall that Landau's
+function is
+\[
+ g(n)=\max\{\lcm(h_1,\ldots,h_s): h_i\ge1,\ \sum_i h_i\le n\},
+                      \qquad g(0)=1.
+\]
+It is the maximum order of a permutation of $n$ letters, and
+$\log g(n)\sim\sqrt{n\log n}$ \cite[(1.1)--(1.2)]{N}.
+
+\begin{theorem}\label{thm:main}
+For all sufficiently large $n$,
+\begin{equation}\label{eq:main}
+     g(n-1)\le b(n)\le g(n-1)+4n^{15},\qquad q(n)=g(n).
+\end{equation}
+The upper bounds hold simultaneously. The same statements hold
+when the class of matrices is restricted to strictly positive
+matrices. In particular $b(n)\sim g(n-1)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:unique}
+Suppose $n\ge3$ and $P$ is irreducible. If it has a representation
+with at most $n-1$ arcs per state, then it has two such
+representations whose labeled partitions are not translates
+of one another. The rotation angles may differ.
+\end{theorem}
+
+Thus the uniqueness in Cohen's question never holds, even after
+merging adjoining intervals of the same state. We keep the
+state labels fixed and allow a cyclic change of origin.
+
+\section{The two lower bounds}
+
+Suppose a deterministic permutation of the states has a
+representation. Up to null sets the rotation sends each state
+set onto its successor. A nontrivial cycle rules out an irrational
+angle, since the corresponding power of the rotation leaves a
+set of intermediate measure invariant. If the rotation has order
+$m$, every cycle length divides $m$. Taking a permutation of
+order $g(n)$ proves the lower bound for $q(n)$. Instead take
+one fixed point and a permutation of order $g(n-1)$ on the
+remaining states. The fixed point set in the partition is
+invariant under a rotation of order $m$. Its nonempty finite
+set of arc starts, after merging adjoining arcs, is invariant
+under that rotation too. It has at least $m\ge g(n-1)$ points.
+
+We give the compactness details needed to pass to positive
+matrices. At a fixed arc bound the represented flows form a
+compact set, allowing zero masses. Indeed, record a cyclic list
+of labels with at most the prescribed number of occurrences
+of each, the nonnegative lengths summing to one and the angle
+in $\T$. There are finitely many lists. Moving the endpoints
+changes the partition continuously in measure and hence the
+flow continuously.
+
+For a fixed order $m$, the set of represented flows, even
+without a bound on the number of arcs, is also compact. It is
+the convex hull of the normalized edge counts of closed walks
+of length $m$ on the state set, loops allowed. For a rotation
+of order $m$ each orbit gives one such walk, and averaging its
+edge counts gives the flow by invariance of length. Conversely
+take the rotation by $1/m$ and split $[0,1/m)$ into intervals
+of lengths equal to the mixture weights divided by $m$.
+On the successive translates of each interval read the
+corresponding walk, writing one state on each translate.
+This gives \eqref{eq:flow}. In particular a bound on the order
+gives a finite union of compact sets.
+
+In both lower bounds use the uniform stationary vector and
+perturb the permutation matrix towards the matrix with entries
+$1/n$. The perturbed flows are strictly positive. A smaller
+uniform bound for all of them would pass to the limit, which
+has just been ruled out.
+
+\section{A common length for the walks}
+
+Decompose a given flow into at most $n^2$ directed simple cycles,
+allowing loops,
+\begin{equation}\label{eq:dec}
+           F=\sum_{C\in\Cyc} w_C F_C,\qquad
+           w_C>0,\qquad\sum_C w_C=1,
+\end{equation}
+where $F_C$ places mass $1/\ell_C$ on each edge of the cycle
+of length $\ell_C$. To obtain this decomposition follow positive
+edges until a vertex repeats and subtract the minimum edge mass
+around the resulting cycle. Balance is preserved and at least
+one edge disappears at each step.
+
+If the common length of all walks were required to be a multiple
+of every cycle length, even cycles of very small weight could
+increase it substantially. We only need one divisibility
+condition per group of cycles. We will use the largest weights
+to make the rounding possible and the shortest of the selected
+cycles to count arcs.
+
+\subsection{Grouping the cycles}
+Set $G=g(n-1)$ and $\delta=n^8/G$. Take $n$ large enough that
+$\delta<1$ and the polynomial estimates below hold. Among the
+remaining cycles take one of maximum weight $w_*$. Join cycles
+when they share a state. In the graph induced by the remaining
+cycles of weight at least $\delta w_*$ take the connected
+component of the chosen cycle. Call it the core of a group.
+Add to this group every other remaining cycle meeting the core.
+Each of these additional cycles has weight less than
+$\delta w_*$. Remove the whole group and repeat.
+
+Core vertex sets in different groups are disjoint, since no
+remaining cycle meets an earlier core. For each group $i$
+choose a shortest core cycle of length $h_i$. Put
+$D=\lcm(h_1,\ldots,h_s)$. Then
+\begin{equation}\label{eq:period}
+ D\le g(n),\qquad D/h_i\le g(n-h_i)\le G.
+\end{equation}
+The second bound follows by taking the least common multiple
+of the other lengths. Choose $m=D$ when $D\ge G/2$ and otherwise
+take the smallest multiple of $D$ at least $G/2$. Thus
+\[
+        G/2\le m\le g(n)\le nG,\qquad m/h_i\le G .
+\]
+Indeed in the second case $m<G$, and removing one part of a
+partition attaining $g(n)$ gives $g(n)\le nG$.
+
+\subsection{Rounding within a group}
+Fix one group with total weight $W$ and chosen shortest core
+cycle $A$ of length $h$. The target number of copies of each
+cycle $C$ in a walk of length $m$ is
+\[
+                   a_C=\frac{m w_C}{W\ell_C}.
+\]
+For a core cycle $a_C\ge m\delta/n^3\ge n^5/2$ since
+$W\le n^2 w_*$. For each additional cycle $a_C\le m\delta\le n^9$.
+
+\begin{lemma}\label{lem:round}
+The normalized group flow $\sum_C(w_C/W) F_C$ is a mixture of
+at most $n^2+1$ normalized closed walks of length $m$. These
+walks can start with a common sequence of edges of length at
+least $m-2n^{12}$, made entirely of core cycles.
+\end{lemma}
+\begin{proof}
+For $C\ne A$ round $a_C$ to the adjacent multiples of $h$
+with expectation $a_C$. Use one common uniform random variable
+in $[0,1]$ and round up when it is less than the fractional part
+of $a_C/h$. There are at most $n^2+1$ outcomes. Denote the
+rounded counts by $N_C$ and put
+\[
+           N_A=(m-\sum_{C\ne A}\ell_C N_C)/h .
+\]
+This is an integer of mean $a_A$ with
+$|N_A-a_A|\le\sum_{C\ne A}\ell_C\le n^3$.
+The errors for other cycles are at most $h\le n$. Thus every
+core count is at least two.
+
+For each core cycle reserve for the common part its minimum
+count over the outcomes of positive probability minus one.
+These copies give a connected balanced directed multigraph,
+so have an Euler tour based at a fixed vertex of $A$. Use the
+same tour in all outcomes. Each remainder contains every
+core cycle at least once, and every additional cycle present
+meets the core. Thus it too admits an Euler tour from the
+same vertex. The remaining length is at most
+\[
+       n^2 n(2n^3+1)+n^2 n(n^9+n)\le 2n^{12}
+\]
+for large $n$, using the ranges of core counts and the upper
+bound on additional counts. Concatenate the two tours. The
+expected edge counts, divided by $m$, are exactly the required
+flow by the formulas for the means.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Mix the group laws with weights $W$ in the construction on
+$[0,1/m)$ from Section~2. Place the intervals of each group
+consecutively. At positions in the common tour the whole
+group interval has one color. A state in the core of group
+$i$ occurs at most $m/h_i$ times there, since each simple
+core cycle visits it at most once and has length at least
+$h_i$. It cannot occur in the common part of another group.
+Hence at most $G$ arcs per state are needed for these parts.
+
+In each group the remaining positions use at most
+$2n^{12}(n^2+1)$ arcs in total. There are at most $n$ groups
+since their nonempty cores are disjoint. This proves the
+upper bound in \eqref{eq:main}, with rotation of order at most
+$g(n)$. The lower bounds were proved in Section~2. Landau's
+asymptotic gives $n^{15}=o(G)$.
+\end{proof}
+
+\section{Uniqueness at Cohen's arc bound}
+
+Reflecting the circle and replacing $t$ by $-t$ preserves
+\eqref{eq:flow}. If the reflected labeled partition is a
+translate of the original, there is a reflection preserving
+all its colors, up to endpoints. Such a reflection conjugates
+$t$ to $-t$, and the latter angle on the same partition gives
+the transpose flow. Hence $F$ must be symmetric. It remains to
+give a partition without reflection symmetry for a symmetric
+irreducible flow.
+
+\begin{lemma}\label{lem:half}
+Every symmetric irreducible flow on $n\ge3$ states has a
+half-turn representation with at most $n-1$ arcs per state
+and with no reflection preserving the labeled partition.
+\end{lemma}
+\begin{proof}
+Use a circle of circumference $1/2$, the quotient by the
+half-turn. For each positive $F_{ij}$, $i<j$, make a single
+arc of length $F_{ij}$ labeled by the unordered pair $\{i,j\}$.
+For $F_{ii}>0$ make one of length $F_{ii}/2$ labeled $\{i,i\}$.
+Their lengths sum to $1/2$. Put these arcs in a cyclic order to
+be chosen. Color the two lifts of each arc by its two labels
+in either order. This realizes $F$.
+
+In the connected simple graph of off-diagonal pairs, let $d_i$
+be the degree at $i$. Without a diagonal pair the number of
+arcs of color $i$ is at most $d_i$. With one it is initially
+$d_i+2$. Each adjacency on the quotient circle between
+$\{i,i\}$ and an incident pair saves one arc of color $i$,
+regardless of the orders chosen on lifting. Thus for each
+diagonal pair we ask for
+\[
+                     r_i=\max(0,d_i+2-(n-1))
+\]
+such adjacencies, at most two.
+
+Make a graph on the quotient arcs by joining each diagonal
+pair to any $r_i$ distinct incident pairs. Every degree is at
+most two. When $n\ge4$, a diagonal pair on a cycle has $d_i=n-1$
+and has an unused incident pair. Replace one of its two links
+on that cycle by a link to the unused pair. The latter has at
+most one link and lies outside the cycle, so this operation
+breaks a cycle and creates none. Repeat until only paths and
+isolated vertices remain, then concatenate them around the
+circle. When $n=3$ each diagonal pair asks for all its incident
+pairs. A cycle can occur only for the triangle with all three
+diagonal pairs present, in which case the cycle already uses
+all six arcs. Otherwise use paths as before. This constructs
+the required order.
+
+If there are at least three quotient arcs, each has a different
+unordered label. A color-preserving reflection would induce a
+reflection of the quotient fixing each such arc and hence its
+midpoint. A reflection has only two fixed points. The only
+remaining graph is a three-state path without diagonal pairs.
+In that case give one semicircle to the middle state and
+split the other between the two leaves. The three distinct
+arcs again preclude a reflection by the midpoint argument on
+the original circle.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unique}]
+For nonsymmetric $F$, any representation and its reflection
+give distinct partitions up to translation by the opening
+observation of this section. For symmetric $F$, take the
+partition from Lemma~\ref{lem:half} and its reflection.
+In either case we may cut at an arc boundary to obtain intervals
+on $[0,1)$ without increasing their number.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{A} S. Alpern (1983).
+\href{https://doi.org/10.1214/aop/1176993523}{Rotational representations
+of stochastic matrices}. \emph{Ann. Probab.} \textbf{11}, 789--794.
+\bibitem{C} J.~E. Cohen (1981).
+\href{https://lab.rockefeller.edu/cohenje/assets/file/093CohenStochasticMatrixAnnProb1981.pdf}{A geometric representation of a stochastic matrix.
+Theorem and conjecture}. \emph{Ann. Probab.} \textbf{9}, 899--901.
+\bibitem{H} J. Haigh (1985).
+\href{https://doi.org/10.1214/aop/1176992926}{Rotational representations
+of stochastic matrices}. \emph{Ann. Probab.} \textbf{13}, 1024--1027.
+\bibitem{K} S. Kalpazidou (1994).
+\href{https://doi.org/10.1214/aop/1176988726}{Rotational representations
+of transition matrix functions}. \emph{Ann. Probab.} \textbf{22}, 703--712.
+\bibitem{N} J.-L. Nicolas (2013).
+\href{https://arxiv.org/abs/1312.2569}{On Landau's function $g(n)$}.
+arXiv:1312.2569.
+\bibitem{R} P. Rodr\'iguez del T\'io and M.~C. Valsero Blanco (1991).
+\href{https://doi.org/10.1214/aop/1176990443}{A characterization of reversible
+Markov chains by a rotational representation}.
+\emph{Ann. Probab.} \textbf{19}, 605--608.
+\end{thebibliography}
+\end{document}
